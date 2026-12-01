@@ -319,7 +319,9 @@ def a2a_call(args: dict, **_: Any) -> str:
     header = "[" + " · ".join(header_parts) + "]"
     body = reply or "(no text reply)"
     if state == protocol.STATE_INPUT_REQUIRED:
-        body += f"\n\n(The peer needs more input — answer by calling a2a_call again with context_id '{reply_ctx}'.)"
+        body += (f"\n\n(The peer needs more input. To answer this task, use an A2A client that can send a "
+                 f"message with message.taskId '{effective_task_id}' and a fresh messageId. "
+                 "Calling a2a_call with context_id alone starts a new task.)")
     elif state == protocol.STATE_WORKING:
         body = (f"The task is currently in progress on '{agent}'.\n"
                 f"To inspect or continue waiting for its output, call a2a_call again with "
